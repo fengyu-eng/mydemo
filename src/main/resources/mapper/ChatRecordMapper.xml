@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.cdtu.ai.mapper.ChatRecordMapper">
+
+    <!-- 新增对话记录 -->
+    <insert id="insert" parameterType="com.cdtu.ai.entity.ChatRecord">
+        INSERT INTO chat_records (user_id, content, create_time)
+        VALUES (#{userId}, #{content}, #{createTime})
+    </insert>
+
+    <!-- 根据用户ID查询所有记录 -->
+    <select id="selectByUserId" parameterType="String" resultType="com.cdtu.ai.entity.ChatRecord">
+        SELECT id, user_id, content, create_time
+        FROM chat_records
+        WHERE user_id = #{userId}
+        ORDER BY create_time DESC
+    </select>
+
+    <!-- 根据ID删除记录 -->
+    <delete id="deleteById" parameterType="Integer">
+        DELETE FROM chat_records WHERE id = #{id}
+    </delete>
+</mapper>

@@ -1,0 +1,26 @@
+server:
+  port: 8080
+spring:
+  profiles:
+    active: dev
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        model: my-comic
+  datasource:
+    url: jdbc:mysql://localhost:3306/chat_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+logging:
+  level:
+    root: info
+
+
+# MyBatis 配置
+mybatis:
+  mapper-locations: classpath:mapper/*.xml  # Mapper XML 文件路径（扫描 resources/mapper 下的所有 .xml）
+  type-aliases-package: com.cdtu.ai.entity  # 实体类包路径（简化 XML 中实体类的全限定名）
+  configuration:
+    map-underscore-to-camel-case: true  # 开启「下划线命名」转「驼峰命名」（如 db 字段 user_id → 实体类 userId）
